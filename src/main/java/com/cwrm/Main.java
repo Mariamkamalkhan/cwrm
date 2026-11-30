@@ -3,7 +3,10 @@ import com.cwrm.controller.WasteController;
 import com.cwrm.view.MainFrame;
 
 import javax.swing.SwingUtilities;
-/** Application entry point for the Community Waste and Recycling Manager (CWRM). Launches the Swing GUI on the Event Dispatch Thread. */
+/**
+ * Application entry point for the Community Waste and Recycling
+ * Manager (CWRM). Launches the Swing GUI on the Event Dispatch Thread.
+ */
 public final class Main {
     private Main() {
         // Utility class - no instances

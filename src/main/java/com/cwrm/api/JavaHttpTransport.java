@@ -7,13 +7,9 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
-/**
- * Real {@link HttpTransport} built on Java's built-in
- * {@link java.net.http.HttpClient}.
- *
+/** Real {@link HttpTransport} built on Java's built-in {@link java.net.http.HttpClient}.
  * Nominatim's usage policy requires every application to send its own
- * identifying User-Agent header, so one is attached to every request.
- */
+ * identifying User-Agent header, so one is attached to every request.*/
 public class JavaHttpTransport implements HttpTransport {
 
     private static final String USER_AGENT = "CWRM-CSC61204-StudentProject/1.0";
@@ -24,13 +20,10 @@ public class JavaHttpTransport implements HttpTransport {
             .connectTimeout(CONNECT_TIMEOUT)
             .build();
 
-    /**
-     * Sends a GET request with the application's User-Agent.
-     *
+    /** Sends a GET request with the application's User-Agent.
      * @param uri the full request URI
      * @return the status code and body of the response
-     * @throws IOException if the server cannot be reached or times out
-     */
+     * @throws IOException if the server cannot be reached or times out */
     @Override
     public HttpReply get(URI uri) throws IOException {
         HttpRequest request = HttpRequest.newBuilder(uri)

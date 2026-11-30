@@ -15,20 +15,10 @@ import java.util.Map;
 import java.util.function.LongSupplier;
 
 /**
- * Looks up addresses with the OpenStreetMap Nominatim search API
- * ({@code https://nominatim.openstreetmap.org/search}) and parses the
- * JSON response with Gson.
- *
- * Single Responsibility: this class only turns a text query into
- * {@link AddressResult}s. It knows nothing about pickups or the GUI.
- *
- * Graceful degradation: every successful search is cached. If a later
- * search for the same text fails, the last known results are returned
- * and {@link #isLastResultFromCache()} reports it.
- *
- * Nominatim policy: at most one request per second, so searches made
- * too quickly are refused before any request is sent.
- */
+ * Looks up addresses with the OpenStreetMap Nominatim search API ({@code https://nominatim.openstreetmap.org/search}) and parses the JSON response with Gson.
+ * Single Responsibility: this class only turns a text query into {@link AddressResult}s. It knows nothing about pickups or the GUI.
+ * Graceful degradation: every successful search is cached. If a later search for the same text fails, the last known results are returned and {@link #isLastResultFromCache()} reports it.
+ * Nominatim policy: at most one request per second, so searches made too quickly are refused before any request is sent. */
 public class AddressLookupClient {
 
     /** Production endpoint of the Nominatim search API. */
@@ -53,21 +43,16 @@ public class AddressLookupClient {
     private long lastRequestMillis;
     private boolean lastResultFromCache;
 
-    /**
-     * Creates a client that calls the real Nominatim service.
-     */
+    /** Creates a client that calls the real Nominatim service. */
     public AddressLookupClient() {
         this(DEFAULT_BASE_URL, new JavaHttpTransport(), System::currentTimeMillis);
     }
 
-    /**
-     * Creates a client with injected collaborators (used by tests).
-     *
+    /** Creates a client with injected collaborators (used for tests).
      * @param baseUrl     the search endpoint URL
      * @param transport   sends the HTTP request
      * @param clockMillis supplies the current time in milliseconds
-     * @throws IllegalArgumentException if any argument is null
-     */
+     * @throws IllegalArgumentException if any argument is null */
     public AddressLookupClient(String baseUrl, HttpTransport transport,
                                LongSupplier clockMillis) {
         if (baseUrl == null || transport == null || clockMillis == null) {
@@ -79,15 +64,11 @@ public class AddressLookupClient {
         this.lastRequestMillis = clockMillis.getAsLong() - MIN_INTERVAL_MILLIS;
     }
 
-    /**
-     * Searches for addresses matching the query.
-     *
+    /** Searches for addresses matching the input.
      * @param query the address text to look up
      * @return up to five matching addresses (empty if none match)
      * @throws IllegalArgumentException if query is null or blank
-     * @throws AddressLookupException   with a user-friendly message if the
-     *                                  search fails and nothing is cached
-     */
+     * @throws AddressLookupException   with a user-friendly message if the search fails and nothing is cached */
     public List<AddressResult> search(String query) throws AddressLookupException {
         String key = normalise(query);
         enforceRateLimit();
@@ -101,12 +82,8 @@ public class AddressLookupClient {
         }
     }
 
-    /**
-     * Tells whether the most recent {@link #search(String)} returned
-     * last-known data because the service could not be reached.
-     *
-     * @return true if the results came from the cache
-     */
+    /** Tells whether the most recent {@link #search(String)} returned last-known data because the service could not be reached.
+     * @return true if the results came from the cache */
     public boolean isLastResultFromCache() {
         return lastResultFromCache;
     }
