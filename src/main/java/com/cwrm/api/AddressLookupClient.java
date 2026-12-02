@@ -14,11 +14,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.LongSupplier;
 
-/**
- * Looks up addresses with the OpenStreetMap Nominatim search API ({@code https://nominatim.openstreetmap.org/search}) and parses the JSON response with Gson.
+/** Looks up addresses with the OpenStreetMap Nominatim search API ({@code https://nominatim.openstreetmap.org/search}) and parses the JSON response with Gson.
  * Single Responsibility: this class only turns a text query into {@link AddressResult}s. It knows nothing about pickups or the GUI.
  * Graceful degradation: every successful search is cached. If a later search for the same text fails, the last known results are returned and {@link #isLastResultFromCache()} reports it.
- * Nominatim policy: at most one request per second, so searches made too quickly are refused before any request is sent. */
+ * Nominatim policy: One request per second max. Searches made too quickly are refused before any request is sent. */
 public class AddressLookupClient {
 
     /** Production endpoint of the Nominatim search API. */
